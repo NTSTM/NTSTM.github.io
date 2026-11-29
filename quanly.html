@@ -41,7 +41,7 @@
 <body>
 <main>
   <h1>Quản lý gift code và mã giảm giá</h1>
-  <p>Sửa xong bấm <b>Lưu lên GitHub</b>: game dùng mã mới trong khoảng 1 phút. Mã thật được cất trong két mã hóa trên repo, chỉ mở được bằng mật khẩu của bạn.</p>
+  <p>Sửa xong bấm <b>Lưu lên GitHub</b>: app dùng mã mới trong khoảng 1 phút. Mã thật được cất trong két mã hóa trên repo, chỉ mở được bằng mật khẩu của bạn.</p>
 
   <section id="connect">
     <h2>1. Kết nối</h2>
@@ -57,7 +57,7 @@
 
   <section id="setup" class="hidden">
     <h2>Tạo két lần đầu</h2>
-    <p>Repo chưa có két. Dán khóa ký (64 ký tự, trong file <code>tools/codes/secret.txt</code> trên máy làm game) và đặt mật khẩu két
+    <p>Repo chưa có két. Dán khóa ký (64 ký tự, trong file <code>tools/codes/secret.txt</code> trên máy làm app) và đặt mật khẩu két
        (ít nhất 12 ký tự; nên là một câu dài dễ nhớ). Mất mật khẩu thì tạo két mới bằng khóa ký này.</p>
     <div class="grid">
       <div><label for="secret">Khóa ký</label><input id="secret" type="password" autocomplete="off"></div>
@@ -292,7 +292,7 @@ async function save(password) {
     const vault = await encryptVault({ secret: state.secret, codes }, password || $("pass").value);
     state.sha.vault = await ghPut("codes.vault.json", JSON.stringify(vault) + "\n", state.sha.vault, "Cập nhật két mã " + stamp);
     state.codes = codes;
-    say("msgEditor", `Đã lưu ${codes.length} mã lúc ${stamp}. Game dùng mã mới trong khoảng 1 phút.`, true);
+    say("msgEditor", `Đã lưu ${codes.length} mã lúc ${stamp}. App dùng mã mới trong khoảng 1 phút.`, true);
     return true;
   } catch (e) { say("msgEditor", String(e), false); return false; }
   finally { btn.disabled = false; }

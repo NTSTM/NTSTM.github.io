@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đoán Đi</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #160C2E; --panel: #2A1757; --text: #F6F2FF; --muted: #B9ACE8; --gold: #FFD23F; --teal: #2FD4B8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 520px; margin: 0 auto; padding: 40px 16px 48px; text-align: center; }
+  h1 { color: var(--gold); margin: 0 0 8px; font-size: 26px; }
+  p { color: var(--muted); }
+  .code { display: inline-block; margin: 12px 0 20px; padding: 10px 22px; background: var(--panel); border-radius: 10px;
+          font-size: 40px; letter-spacing: 6px; font-weight: 700; color: var(--text); }
+  .btn { display: block; margin: 12px auto; max-width: 320px; padding: 14px 18px; border-radius: 10px; font-weight: 700; font-size: 20px;
+         text-decoration: none; }
+  .open { background: var(--teal); color: #08221c; }
+  .store { background: var(--gold); color: #3A2800; }
+  .copy { background: transparent; border: 2px solid var(--muted); color: var(--text); cursor: pointer; width: 100%; font-family: inherit; }
+  a.home { color: var(--teal); }
+</style>
+</head>
+<body>
+<main id="main">
+  <h1>Đoán Đi</h1>
+  <p>Không tìm thấy trang này.</p>
+  <a class="home" href="/">Về trang chủ</a>
+</main>
+<script>
+  // Link chia sẻ của app (chốt 29/11): /o/<mã ô chữ> và /r/<mã mời bạn>. Máy đã cài app (đã xác minh App Links) thì Android mở
+  // thẳng app, không tới trang này; còn lại trang hiện mã, nút mở app và nút tải trên CH Play.
+  (function () {
+    var m = location.pathname.match(/^\/(o|r)\/([A-Za-z0-9]{4,12})\/?$/);
+    if (!m) return;
+    var kind = m[1], code = m[2].toUpperCase();
+    var pkg = "com.vann4.doandi";
+    var store = "https://play.google.com/store/apps/details?id=" + pkg +
+      (kind === "r" ? "&referrer=" + encodeURIComponent("invite=" + code) : "");
+    var intent = "intent://" + kind + "/" + code + "#Intent;scheme=doandi;package=" + pkg + ";end";
+    var title = kind === "o" ? "Có người gửi bạn một ô chữ" : "Bạn được mời học cùng Đoán Đi";
+    var desc = kind === "o"
+      ? "Mở Đoán Đi để đoán từ này. Chưa có app thì tải về rồi vào Cài đặt > Nhập mã ô chữ."
+      : "Tải Đoán Đi và nhập mã mời để cả hai cùng nhận 1.000 điểm và 100 huy hiệu.";
+    var el = document.getElementById("main");
+    el.innerHTML =
+      '<h1>Đoán Đi</h1><p>' + title + '</p>' +
+      '<div class="code" id="code"></div>' +
+      '<p>' + desc + '</p>' +
+      '<a class="btn open" href="' + intent + '">Mở trong app</a>' +
+      '<a class="btn store" href="' + store + '">Tải trên CH Play</a>' +
+      '<button class="btn copy" id="copy">Sao chép mã</button>';
+    document.getElementById("code").textContent = code;
+    document.getElementById("copy").onclick = function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(function () {
+        document.getElementById("copy").textContent = "Đã sao chép";
+      });
+    };
+  })();
+</script>
+</body>
+</html>
